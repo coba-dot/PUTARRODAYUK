@@ -1,0 +1,409 @@
+
+<!-- saved from url=(0081)file:///C:/Users/marce/Downloads/Roda%20Putar%20Hadiah%20-%20Get%20Prizecoba.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roda Putar Hadiah - Get Prize</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #00008B, #000000);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+        p {
+            color: white;
+        }
+        .wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+            perspective: 1000px;
+        }
+        .wheel {
+            width: 100%;
+            height: 100%;
+            transition: transform 4s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(0,0,0,0.6) 100%);
+            transform-style: preserve-3d;
+        }
+        .wheel.spinning {
+            box-shadow: 0 0 50px rgba(255, 165, 0, 0.8), 0 0 100px rgba(255, 69, 0, 0.6), 0 0 150px rgba(255, 0, 0, 0.4);
+            animation: spinGlow 4s ease-out;
+            filter: brightness(1.2) drop-shadow(0 0 20px rgba(255, 165, 0, 0.5));
+        }
+        @keyframes spinGlow {
+            0% { filter: hue-rotate(0deg) brightness(1.2); }
+            100% { filter: hue-rotate(360deg) brightness(1.2); }
+        }
+        .pointer {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 20px solid black;
+            z-index: 10;
+            animation: pointerShake 0.5s infinite;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+        }
+        @keyframes pointerShake {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(-5deg); }
+            75% { transform: translateX(-50%) rotate(5deg); }
+        }
+        .fire-particle {
+            position: absolute;
+            width: 15px;
+            height: 30px;
+            background: linear-gradient(to top, #ff4500, #ffa500, #ffff00);
+            border-radius: 50% 50% 20% 20%;
+            opacity: 0;
+            animation: fireRise 1.5s ease-out forwards;
+            pointer-events: none;
+            bottom: 0;
+            left: 50%;
+            transform-origin: center bottom;
+            box-shadow: 0 0 15px rgba(255, 165, 0, 0.8), 0 0 30px rgba(255, 69, 0, 0.6);
+        }
+        @keyframes fireRise {
+            0% { transform: translateX(-50%) scale(0.3) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateX(-50%) scale(0.8) rotate(90deg); opacity: 0.6; }
+            100% { transform: translateX(-50%) scale(0.1) rotate(180deg); opacity: 0; }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ff0000, #ffff00, #00ff00, #0000ff, #ff00ff);
+            border-radius: 50%;
+            opacity: 0;
+            animation: confettiFall 3s linear forwards;
+            pointer-events: none;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            50% { opacity: 1; }
+            100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+            background: #00008B;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #000000;
+        }
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 200px;
+            border-radius: 5px;
+            border: none;
+        }
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: white;
+        }
+        a {
+            color: #00BFFF;
+        }
+        /* Modal Pop-up */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .modal-content h2 {
+            color: #00008B;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .modal-content p {
+            color: #000000;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        .modal-content button {
+            background: #00008B;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .modal-content button:hover {
+            background: #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Roda Putar Hadiah</h1>
+        <p>Masukkan username dan kode kupon terlebih dahulu, lalu putar roda untuk memenangkan hadiah sesuai kupon!</p>
+        
+        <!-- Input Username dan Kupon -->
+        <input type="text" id="username" placeholder="Masukkan username">
+        <input type="text" id="coupon-code" placeholder="Masukkan kode kupon">
+        
+        <!-- Roda Putar -->
+        <div class="wheel-container">
+            <div class="pointer"></div>
+            <svg class="wheel" id="wheel" viewBox="0 0 300 300" style="transform: rotate(0deg);"><path d="M 253.92304845413264 90 A 120 120 0 0 0 150 30 L 150 150 Z" fill="#ff0000"></path><text x="190" y="80.71796769724492" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" fill="black" stroke="white" stroke-width="1">50.000</text><path d="M 253.92304845413264 210 A 120 120 0 0 0 253.92304845413264 90 L 150 150 Z" fill="#00ff00"></path><text x="230" y="150" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" fill="black" stroke="white" stroke-width="1">5.000</text><path d="M 150 270 A 120 120 0 0 0 253.92304845413264 210 L 150 150 Z" fill="#0000ff"></path><text x="190" y="219.28203230275508" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" fill="black" stroke="white" stroke-width="1">100.000</text><path d="M 46.07695154586736 210 A 120 120 0 0 0 150 270 L 150 150 Z" fill="#ffff00"></path><text x="110.00000000000001" y="219.2820323027551" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" fill="black" stroke="white" stroke-width="1">10.000</text><path d="M 46.076951545867374 89.99999999999999 A 120 120 0 0 0 46.07695154586736 210 L 150 150 Z" fill="#ff00ff"></path><text x="70" y="150" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" fill="black" stroke="white" stroke-width="1">25.000</text><path d="M 149.99999999999997 30 A 120 120 0 0 0 46.076951545867374 89.99999999999999 L 150 150 Z" fill="#00ffff"></path><text x="109.99999999999997" y="80.71796769724493" text-anchor="middle" dominant-baseline="middle" font-family="Arial Black, Arial, sans-serif" font-size="16" font-weight="900" fill="black" stroke="white" stroke-width="1">ZONK</text></svg>
+        <div class="fire-particle" style="left: 45.8422%; animation-delay: 1.22955s;"></div><div class="fire-particle" style="left: 45.8785%; animation-delay: 0.478067s;"></div><div class="fire-particle" style="left: 52.7575%; animation-delay: 0.655017s;"></div><div class="fire-particle" style="left: 45.8506%; animation-delay: 1.42658s;"></div><div class="fire-particle" style="left: 54.555%; animation-delay: 0.743876s;"></div><div class="fire-particle" style="left: 50.0335%; animation-delay: 0.486541s;"></div><div class="fire-particle" style="left: 52.5056%; animation-delay: 0.485171s;"></div><div class="fire-particle" style="left: 52.2678%; animation-delay: 0.725764s;"></div></div>
+        <button id="spin-btn">Putar Roda</button>
+        <div id="result"></div>
+        
+    </div>
+
+    <!-- Modal Pop-up -->
+    <div id="modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Selamat!</h2>
+            <p id="modal-text">Anda memenangkan: ZONK</p>
+            <button id="close-modal">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Audio untuk efek suara (opsional) -->
+    <audio id="spin-sound" src="https://www.soundjay.com/misc/sounds/wheel-spin.mp3" preload="auto"></audio>
+
+    <script>
+        // Fungsi untuk load hadiah dari localStorage
+        function loadPrizes() {
+            const stored = localStorage.getItem('prizes');
+            return stored ? JSON.parse(stored) : ['Voucher Rp50.000', 'Diskon 20%', 'Hadiah Gratis', 'Kupon Belanja', 'Bonus Poin'];
+        }
+
+        // Fungsi untuk load kupon dari localStorage
+        function loadCoupons() {
+            const stored = localStorage.getItem('coupons');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        // Fungsi untuk save kupon ke localStorage
+        function saveCoupons(coupons) {
+            localStorage.setItem('coupons', JSON.stringify(coupons));
+        }
+
+        let prizes = loadPrizes();
+        let coupons = loadCoupons();
+
+        // Fungsi untuk update roda SVG dengan hadiah
+        function updateWheel() {
+            const wheel = document.getElementById('wheel');
+            wheel.innerHTML = ''; // Hapus segmen lama
+            
+            const numSegments = Math.min(prizes.length, 6);
+            const anglePerSegment = 360 / numSegments;
+            const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+            
+            for (let i = 0; i < numSegments; i++) {
+                const startAngle = i * anglePerSegment;
+                const endAngle = (i + 1) * anglePerSegment;
+                
+                const pathData = describeArc(150, 150, 120, startAngle, endAngle);
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', pathData);
+                path.setAttribute('fill', colors[i % colors.length]);
+                wheel.appendChild(path);
+                
+                const textAngle = startAngle + anglePerSegment / 2;
+                const textX = 150 + 80 * Math.cos((textAngle - 90) * Math.PI / 180);
+                const textY = 150 + 80 * Math.sin((textAngle - 90) * Math.PI / 180);
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', textX);
+                text.setAttribute('y', textY);
+                text.setAttribute('text-anchor', 'middle');
+                text.setAttribute('dominant-baseline', 'middle');
+                text.setAttribute('font-family', 'Arial Black, Arial, sans-serif');
+                text.setAttribute('font-size', '16');
+                text.setAttribute('font-weight', '900');
+                text.setAttribute('fill', 'black');
+                text.setAttribute('stroke', 'white');
+                text.setAttribute('stroke-width', '1');
+                text.textContent = prizes[i];
+                wheel.appendChild(text);
+            }
+        }
+
+        // Fungsi untuk describe arc
+        function describeArc(x, y, radius, startAngle, endAngle) {
+            const start = polarToCartesian(x, y, radius, endAngle);
+            const end = polarToCartesian(x, y, radius, startAngle);
+            const largeArcFlag = endAngle - startAngle <= 180 ? '0' : '1';
+            const d = [
+                'M', start.x, start.y,
+                'A', radius, radius, 0, largeArcFlag, 0, end.x, end.y,
+                'L', x, y,
+                'Z'
+            ].join(' ');
+            return d;
+        }
+
+        // Fungsi untuk polar to cartesian
+        function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
+            const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
+            return {
+                x: centerX + (radius * Math.cos(angleInRadians)),
+                y: centerY + (radius * Math.sin(angleInRadians))
+            };
+        }
+
+        // Fungsi untuk membuat confetti
+        function createConfetti() {
+            const container = document.querySelector('.wheel-container');
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                container.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // Fungsi untuk membuat partikel api idle
+        function createIdleFireParticles() {
+            const container = document.querySelector('.wheel-container');
+            for (let i = 0; i < 4; i++) {
+                const fire = document.createElement('div');
+                fire.className = 'fire-particle';
+                fire.style.left = (45 + Math.random() * 10) + '%';
+                fire.style.animationDelay = Math.random() * 1.5 + 's';
+                container.appendChild(fire);
+                setTimeout(() => fire.remove(), 1500);
+            }
+        }
+
+        // Fungsi untuk membuat partikel api saat putar
+        function createFireParticles() {
+            const container = document.querySelector('.wheel-container');
+            for (let i = 0; i < 12; i++) {
+                const fire = document.createElement('div');
+                fire.className = 'fire-particle';
+                fire.style.left = (40 + Math.random() * 20) + '%';
+                fire.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(fire);
+                setTimeout(() => fire.remove(), 2000);
+            }
+        }
+
+        // Update roda saat load
+        updateWheel();
+
+        // Mulai efek api idle
+        setInterval(createIdleFireParticles, 2500);
+
+        // Fungsi putar roda
+        document.getElementById('spin-btn').addEventListener('click', function() {
+            const username = document.getElementById('username').value.trim();
+            const code = document.getElementById('coupon-code').value.trim().toUpperCase();
+            console.log('Username yang dimasukkan:', username);
+            console.log('Kode kupon yang dimasukkan:', code);
+            console.log('Daftar kupon tersimpan:', coupons);
+            
+            // Verifikasi username dan kode kupon
+            const couponIndex = coupons.findIndex(c => c.code === code && c.username === username);
+            
+            if (couponIndex === -1) {
+                alert(`Username atau kode kupon tidak valid. Pastikan username dan kode benar.`);
+                return;
+            }
+            
+            const result = coupons[couponIndex].prize;
+            coupons.splice(couponIndex, 1);
+            saveCoupons(coupons);
+            
+            const prizeIndex = prizes.indexOf(result);
+            const numSegments = Math.min(prizes.length, 6);
+            const anglePerSegment = 360 / numSegments;
+            let rotation = 360 * 7;
+            
+            if (prizeIndex !== -1 && prizeIndex < numSegments) {
+                const segmentCenter = prizeIndex * anglePerSegment + anglePerSegment / 2;
+                rotation += -segmentCenter;
+            } else {
+                rotation += Math.floor(Math.random() * 360);
+            }
+            
+            const wheel = document.getElementById('wheel');
+            wheel.classList.add('spinning');
+            
+            // Mainkan suara
+            const sound = document.getElementById('spin-sound');
+            sound.currentTime = 0;
+            sound.play().catch(() => {});
+            
+            // Buat confetti dan api intens
+            createConfetti();
+            createFireParticles();
+            
+            wheel.style.transform = `rotate(${rotation}deg)`;
+            
+            // Setelah animasi, tampilkan modal
+            setTimeout(() => {
+                wheel.classList.remove('spinning');
+                document.getElementById('modal-text').textContent = `Anda memenangkan: ${result}`;
+                document.getElementById('modal').style.display = 'flex';
+            }, 4000);
+            
+            // Reset input
+            document.getElementById('username').value = '';
+            document.getElementById('coupon-code').value = '';
+        });
+
+        // Tutup modal
+        document.getElementById('close-modal').addEventListener('click', function() {
+            document.getElementById('modal').style.display = 'none';
+            // Reset roda
+            document.getElementById('wheel').style.transform = 'rotate(0deg)';
+        });
+    </script>
+
+</body></html>

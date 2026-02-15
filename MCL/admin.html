@@ -1,0 +1,206 @@
+
+<!-- saved from url=(0079)file:///C:/Users/marce/Downloads/Panel%20Admin%20-%20Roda%20Putar%20Hadiah.html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Roda Putar Hadiah</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            width: 80%;
+        }
+        #prizes-list, #coupons-list {
+            list-style: none;
+            padding: 0;
+        }
+        #prizes-list li, #coupons-list li {
+            margin: 5px 0;
+        }
+        .generator {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Panel Admin: Atur Hadiah dan Kupon</h1>
+        <p>Hanya untuk admin. Masukkan password untuk melanjutkan.</p>
+        <input type="password" id="password" placeholder="Masukkan password">
+        <button id="login-btn">Login</button>
+        <div id="admin-content" style="display: none;">
+            <h2>Atur Hadiah</h2>
+            <input type="text" id="new-prize" placeholder="Masukkan hadiah baru (contoh: Voucher Rp50.000)">
+            <button id="add-prize">Tambah Hadiah</button>
+            <ul id="prizes-list"></ul>
+
+            <h2>Setting Kupon</h2>
+            <input type="text" id="coupon-username" placeholder="Masukkan username untuk kupon">
+            <select id="coupon-prize">
+                <option value="">Pilih Hadiah untuk Kupon</option>
+            </select>
+            <button id="generate-coupon">Buat Kupon</button>
+            <ul id="coupons-list"></ul>
+
+            <div class="generator">
+                <h2>Generator Username</h2>
+                <button id="generate-username">Buat Username</button>
+                <div id="generated-items"></div>
+            </div>
+            <p><a href="file:///C:/Users/marce/Downloads/index.html">Kembali ke Landing Page</a></p>
+        </div>
+    </div>
+
+    <script>
+        const correctPassword = 'admin123'; // Ubah password ini sesuai kebutuhan
+
+        // Fungsi untuk load hadiah dari localStorage
+        function loadPrizes() {
+            const stored = localStorage.getItem('prizes');
+            return stored ? JSON.parse(stored) : ['Voucher Rp50.000', 'Diskon 20%', 'Hadiah Gratis', 'Kupon Belanja', 'Bonus Poin'];
+        }
+
+        // Fungsi untuk save hadiah ke localStorage
+        function savePrizes(prizes) {
+            localStorage.setItem('prizes', JSON.stringify(prizes));
+        }
+
+        // Fungsi untuk load kupon dari localStorage
+        function loadCoupons() {
+            const stored = localStorage.getItem('coupons');
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        // Fungsi untuk save kupon ke localStorage
+        function saveCoupons(coupons) {
+            localStorage.setItem('coupons', JSON.stringify(coupons));
+        }
+
+        let prizes = loadPrizes();
+        let coupons = loadCoupons();
+
+        // Login
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const password = document.getElementById('password').value;
+            if (password === correctPassword) {
+                document.getElementById('admin-content').style.display = 'block';
+                updatePrizesList();
+                updateCouponDropdown();
+                updateCouponsList();
+            } else {
+                alert('Password salah!');
+            }
+        });
+
+        // Tambah hadiah
+        document.getElementById('add-prize').addEventListener('click', function() {
+            const newPrize = document.getElementById('new-prize').value.trim();
+            if (newPrize) {
+                prizes.push(newPrize);
+                savePrizes(prizes);
+                updatePrizesList();
+                updateCouponDropdown();
+                document.getElementById('new-prize').value = '';
+            }
+        });
+
+        // Update daftar hadiah
+        function updatePrizesList() {
+            const list = document.getElementById('prizes-list');
+            list.innerHTML = '';
+            prizes.forEach((prize, index) => {
+                const li = document.createElement('li');
+                li.textContent = prize;
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Hapus';
+                deleteBtn.addEventListener('click', () => {
+                    prizes.splice(index, 1);
+                    savePrizes(prizes);
+                    updatePrizesList();
+                    updateCouponDropdown();
+                });
+                li.appendChild(deleteBtn);
+                list.appendChild(li);
+            });
+        }
+
+        // Update dropdown hadiah untuk kupon
+        function updateCouponDropdown() {
+            const select = document.getElementById('coupon-prize');
+            select.innerHTML = '<option value="">Pilih Hadiah untuk Kupon</option>';
+            prizes.forEach(prize => {
+                const option = document.createElement('option');
+                option.value = prize;
+                option.textContent = prize;
+                select.appendChild(option);
+            });
+        }
+
+        // Generate kupon
+        document.getElementById('generate-coupon').addEventListener('click', function() {
+            const username = document.getElementById('coupon-username').value.trim();
+            const selectedPrize = document.getElementById('coupon-prize').value;
+            if (!username) {
+                alert('Masukkan username terlebih dahulu!');
+                return;
+            }
+            if (!selectedPrize) {
+                alert('Pilih hadiah terlebih dahulu!');
+                return;
+            }
+            const code = Math.random().toString(36).substr(2, 8).toUpperCase(); // Kode simple, 8 karakter
+            coupons.push({ code, prize: selectedPrize, username });
+            saveCoupons(coupons);
+            updateCouponsList();
+            alert(`Kupon berhasil dibuat! Username: ${username}, Kode: ${code}\nCopy kode ini dan gunakan di landing page.`);
+            document.getElementById('coupon-username').value = '';
+        });
+
+        // Update daftar kupon
+        function updateCouponsList() {
+            const list = document.getElementById('coupons-list');
+            list.innerHTML = '';
+            coupons.forEach((coupon, index) => {
+                const li = document.createElement('li');
+                li.textContent = `Username: ${coupon.username}, Kode: ${coupon.code}, Hadiah: ${coupon.prize}`;
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Hapus';
+                deleteBtn.addEventListener('click', () => {
+                    coupons.splice(index, 1);
+                    saveCoupons(coupons);
+                    updateCouponsList();
+                });
+                li.appendChild(deleteBtn);
+                list.appendChild(li);
+            });
+        }
+
+        // Generator Username
+        document.getElementById('generate-username').addEventListener('click', function() {
+            const username = 'User' + Math.floor(Math.random() * 10000);
+            document.getElementById('generated-items').innerHTML += `<p>Username: ${username}</p>`;
+        });
+    </script>
+
+</body></html>
